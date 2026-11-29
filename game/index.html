@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">⬢</span>
+    <div>
+      <h1>Tumbleworks</h1>
+      <p>Build it. Break it. Build it better.</p>
+    </div>
+  </div>
+  <div class="controls">
+    <label class="slider">Gravity
+      <input id="gravity" type="range" min="0" max="250" value="100">
+      <span id="gravity-val">100%</span>
+    </label>
+    <label class="slider">Wind
+      <input id="wind" type="range" min="-200" max="200" value="0">
+      <span id="wind-val">0</span>
+    </label>
+    <select id="challenge" title="Pick a challenge"></select>
+  </div>
+  <div class="actions">
+    <button id="pause-btn" title="Space">⏸ Pause</button>
+    <button id="slow-btn" title="Slow motion">⏱ Slow-mo</button>
+    <button id="sound-btn" title="Toggle sound">🔊 Sound on</button>
+    <button id="clear-btn" title="C — clear everything built">🧹 Clear</button>
+  </div>
+</header>
+<div id="presets" title="One-click scenes"></div>
+<main id="stage">
+  <nav id="toolbar" aria-label="Build tools"></nav>
+  <div id="canvas-wrap">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <div id="help">
+      <strong>How to play</strong>
+      <ul>
+        <li>Pick a tool on the left, then click or drag on the yard.</li>
+        <li>Drag a <b>Ball</b> to set its size; drag a <b>Plank</b> between two points.</li>
+        <li><b>Spring</b> connects two bodies — or one body to the sky.</li>
+        <li>Pour <b>Sand</b> and <b>Water</b>, stack <b>Crates</b>, then hit it with a <b>Bomb</b>.</li>
+        <li>Keys 1–0 switch tools · Space pauses · C clears.</li>
+      </ul>
+      <button id="help-close">Start building →</button>
+    </div>
+  </div>
+</main>
+<footer id="statusbar">
+  <span id="hint">Drag bodies around</span>
+  <span id="stats"></span>
+</footer>
+<script type="module" src="src/main.js"></script>
+<script>
+  document.getElementById('help-close').addEventListener('click', function () {
+    document.getElementById('help').style.display = 'none';
+  });
+</script>
+</body>
+</html>
