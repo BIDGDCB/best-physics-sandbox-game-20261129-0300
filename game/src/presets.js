@@ -90,30 +90,37 @@ export function buildDominoRun(world, rng) {
 }
 
 export function buildBridge(world, rng) {
-  addStaticBox(world, 300, GROUND_Y - 60, 90, 120, MATERIALS.wall, { materialName: 'wall' });
-  addStaticBox(world, 980, GROUND_Y - 60, 90, 120, MATERIALS.wall, { materialName: 'wall' });
+  // A taut deck: 8 planks spaced 64 px (2 px gaps) make an attach-point
+  // chain of 510 px between supports 523 px apart, so the deck hangs
+  // level instead of sagging into a V. A chain longer than its span has
+  // slack and must sag; this one is shorter, so it stays up.
+  // The supports stand under the end planks: each end plank rests on
+  // ~49 px of support top, not on a 4 px knife edge as before, or the
+  // whole chain slips off the moment a ball lands on it.
+  addStaticBox(world, 345, GROUND_Y - 60, 90, 120, MATERIALS.wall, { materialName: 'wall' });
+  addStaticBox(world, 850, GROUND_Y - 60, 90, 120, MATERIALS.wall, { materialName: 'wall' });
   let prev = null;
   let first = null, last = null;
-  for (let i = 0; i < 9; i++) {
-    const x = 372 + i * 67;
+  for (let i = 0; i < 8; i++) {
+    const x = 372 + i * 64;
     // Planks rest on the supports (top at GROUND_Y - 120) with no overlap:
-    // centre 7 px above the support top, spaced exactly one width apart.
+    // centre 7 px above the support top, spaced 2 px apart.
     const plank = addBox(world, x, GROUND_Y - 127, 62, 14, MATERIALS.plank, { materialName: 'plank' });
     if (i === 0) first = plank;
-    if (i === 8) last = plank;
+    if (i === 7) last = plank;
     if (prev) {
       // The springs join the planks edge to edge: the attach points are
-      // 5 px apart (planks 62 wide, spaced 67), so the rest length is 5,
-      // not the 67 px centre spacing — a rest length of 67 left every
-      // spring compressed by 62 px at spawn and blew the bridge apart.
-      addSpring(world, prev, plank, 31, 0, -31, 0, 5, 0.5);
+      // 2 px apart (planks 62 wide, spaced 64), so the rest length is 2.
+      addSpring(world, prev, plank, 31, 0, -31, 0, 2, 2.5);
     }
     prev = plank;
   }
   // Anchor both ends to the supports, or the whole bridge just falls down.
-  // The anchors sit 8 px from the end planks' attach points at rest.
-  addSpring(world, null, first, 345, GROUND_Y - 120, -31, 0, 8, 0.6);
-  addSpring(world, null, last, 935, GROUND_Y - 120, 31, 0, 8, 0.6);
+  // The anchors pull OUTWARD, to the outer edges of the supports: they
+  // put the deck in tension. Anchors pulling inward instead compress the
+  // deck and it buckles downward into a V.
+  addSpring(world, null, first, 300, GROUND_Y - 120, -31, 0, 42, 3.0);
+  addSpring(world, null, last, 895, GROUND_Y - 120, 31, 0, 45, 3.0);
   addCircle(world, 640, 260, 22, MATERIALS.ball, { materialName: 'ball' });
   addCircle(world, 700, 180, 18, MATERIALS.bouncy, { materialName: 'bouncy' });
 }
